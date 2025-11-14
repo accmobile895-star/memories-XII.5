@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Kelas Kita - Foto Seru! 🎉</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif; /* Font universal, ganti dari Comic Sans */
+            background: linear-gradient(45deg, #ffb3ba, #ffdfba, #ffffba, #baffc9); /* Gradien pastel lebih cute */
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            animation: rainbow 5s infinite; /* Animasi pelangi */
+            position: relative;
+            overflow: auto;
+        }
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        h1 {
+            font-size: 3em;
+            color: #ff6b6b;
+            text-shadow: 2px 2px #ffd93d;
+            /* Hapus animasi bounce */
+        }
+        p {
+            font-size: 1.5em;
+            color: #4ecdc4;
+            /* Hapus animasi wiggle */
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .photo {
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            position: relative;
+        }
+        .photo:hover {
+            transform: scale(1.1) rotate(5deg); /* Efek lucu saat hover */
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        .photo:hover::after {
+            content: '✨'; /* Sparkle saat hover */
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 2em;
+            animation: sparkle 1s infinite;
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .caption {
+            margin-top: 10px;
+            font-size: 1.2em;
+            color: #4ecdc4;
+            animation: fadeIn 2s; /* Efek fade in */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        footer {
+            margin-top: 50px;
+            font-size: 1.5em;
+            color: #ff6b6b;
+        }
+        .contact {
+            margin-top: 20px;
+        }
+        .contact a {
+            display: inline-block;
+            margin: 0 10px;
+            transition: transform 0.3s;
+        }
+        .contact a:hover {
+            transform: scale(1.2) rotate(10deg); /* Hover lebih imut */
+        }
+        .contact img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%; /* Bulat lebih cute */
+            border: 3px solid #ffd93d;
+        }
+
+        /* Audio Player Estetik dan Kekinian */
+        .audio-player {
+            margin: 20px auto;
+            width: 350px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 179, 186, 0.8));
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.3s;
+        }
+        .audio-player:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        .audio-icon {
+            font-size: 2.5em;
+            color: #ff6b6b;
+            animation: pulse 2s infinite;
+        }
+        audio {
+            flex: 1;
+            margin: 0 15px;
+            border-radius: 15px;
+            background: transparent;
+            outline: none;
+        }
+        audio::-webkit-media-controls-panel {
+            background: linear-gradient(90deg, #ffb3ba, #ffdfba);
+            border-radius: 15px;
+        }
+        .audio-text {
+            font-size: 1.2em;
+            color: #4ecdc4;
+            font-weight: bold;
+        }
+
+        /* Animasi Tambahan: Partikel Cute yang Lebih Rapi (Bunga, Hati, Bintang) */
+        .floating {
+            position: absolute;
+            font-size: 2em;
+            opacity: 0.7;
+            animation: float 10s infinite linear;
+            pointer-events: none;
+        }
+        .flower { color: #ff6b6b; }
+        .cloud { color: #a8edea; }
+        .heart { color: #ff6b6b; animation: pulse 2s infinite; }
+        .star { color: #ffd93d; animation: twinkle 1.5s infinite; }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-10vh) rotate(360deg); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        /* Posisi lebih rapi: Grid 5x3 */
+        .floating:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .floating:nth-child(2) { left: 30%; top: 20%; animation-delay: 2s; }
+        .floating:nth-child(3) { left: 50%; top: 20%; animation-delay: 4s; }
+        .floating:nth-child(4) { left: 70%; top: 20%; animation-delay: 6s; }
+        .floating:nth-child(5) { left: 90%; top: 20%; animation-delay: 8s; }
+        .floating:nth-child(6) { left: 10%; top: 50%; animation-delay: 1s; }
+        .floating:nth-child(7) { left: 30%; top: 50%; animation-delay: 3s; }
+        .floating:nth-child(8) { left: 50%; top: 50%; animation-delay: 5s; }
+        .floating:nth-child(9) { left: 70%; top: 50%; animation-delay: 7s; }
+        .floating:nth-child(10) { left: 90%; top: 50%; animation-delay: 9s; }
+        .floating:nth-child(11) { left: 10%; top: 80%; animation-delay: 1.5s; }
+        .floating:nth-child(12) { left: 30%; top: 80%; animation-delay: 3.5s; }
+        .floating:nth-child(13) { left: 50%; top: 80%; animation-delay: 5.5s; }
+        .floating:nth-child(14) { left: 70%; top: 80%; animation-delay: 7.5s; }
+        .floating:nth-child(15) { left: 90%; top: 80%; animation-delay: 9.5s; }
+
+        /* Responsivitas untuk Mobile - Lebih Bagus */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            p {
+                font-size: 1.2em;
+            }
+            .gallery {
+                gap: 10px;
+                justify-content: space-around; /* Grid lebih rapi */
+            }
+            .photo {
+                width: calc(50% - 10px); /* 2 kolom di HP */
+                height: 150px;
+                max-width: 150px;
+            }
+            .caption {
+                font-size: 0.9em;
+            }
+            .audio-player {
+                width: 95%;
+                flex-direction: column;
+                padding: 15px;
+                gap: 10px;
+            }
+            .audio-icon {
+                font-size: 2em;
+            }
+            .audio-text {
+                font-size: 1em;
+                margin-top: 5px;
+            }
+            footer {
+                font-size: 1.2em;
+            }
+            .contact img {
+                width: 40px;
+                height: 40px;
+            }
+            /* Kurangi partikel di mobile untuk performa */
+            .floating {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partikel Floating: Lebih Rapi (Grid 5x3) -->
+    <div class="floating flower">🌸</div>
+    <div class="floating cloud">☁️</div>
+    <div class="floating flower">🌺</div>
+    <div class="floating heart">❤️</div>
+    <div class="floating flower">🌻</div>
+    <div class="floating star">⭐</div>
+    <div class="floating flower">🌷</div>
+    <div class="floating cloud">☁️</div>
+    <div class="floating heart">💖</div>
+    <div class="floating star">✨</div>
+    <div class="floating flower">🌹</div>
+    <div class="floating cloud">☁️</div>
+    <div class="floating heart">💕</div>
+    <div class="floating star">🌟</div>
+    <div class="floating flower">🌼</div>
+
+    <h1>🌟 Twelve FIvestars - Galery With Friends! 😄</h1>
+    <p>Frame by frame cerita kita! Klik foto untuk melihat lebih besar. Gallery of Moments! 🎈</p>
+    
+    <!-- Audio Player Estetik dan Kekinian -->
+    <div class="audio-player">
+        <div class="audio-icon">🎵</div>
+        <audio controls autoplay loop>
+            <source src="images/tulus.mp3" type="audio/mp3">
+            Browser kamu tidak mendukung audio.
+        </audio>
+        <div class="audio-text">Monokrom</div>
+    </div>
+    
+    <div class="gallery">
+        <div class="photo">
+            <img src="images/ft1.jpg" alt="Foto bareng teman 1">
+            <div class="caption">Foto bareng di kelas! 😂</div>
+        </div>
+        <div class="photo">
+            <img src="images/ft2.jpg" alt="Foto bareng teman 2">
+            <div class="caption">Momen konyol di kantin! 🍔</div>
+        </div>
+        <div class="photo">
+            <img src="images/ft3.jpg" alt="Foto bareng teman 3">
+            <div class="caption">Selfie grup di lapangan! ⚽</div>
+        </div>
+        <div class="photo">
+            <img src="images/ft4.jpg" alt="Foto bareng teman 4">
+            <div class="caption">Pose gila di acara sekolah! 🤪</div>
+        </div>
+        <div class="photo">
+            <img src="images/ft5.jpg" alt="Foto bareng teman 5">
+            <div class="caption">Foto lucu saat belajar! 📚</div>
+        </div>
+        <div class="photo">
+            <img src="images/ft6.jpg" alt="Foto bareng teman 6">
+            <div class="caption">Selfie di taman! 🌳</div>
+        </div>
+        <div class="photo">
+            <img src="images/ft7.jpg" alt="Foto bareng teman 7">
+            <div class="caption">Momen tertawa bareng! 😆</div>
+        </div>
+        <div class="photo">
+            <img src="images/ft8.jpg" alt="Foto bareng teman 8">
+            <div class="caption">Foto di hari olahraga! 🏃‍♂️</div>
+        </div>
+        <div class="photo">
+            <img src="images/ft9.jpg" alt="Foto bareng teman 9">
+            <div class="caption">Grup foto akhir tahun! 🎓</div>
+        </div>
+        <div class="photo">
+            <img src="images/ft10.jpg" alt="Foto bareng teman 10">
+            <div class="caption">Selfie di kafe! ☕</div>
+        </div>
+        <div class="photo">
+            <img src="images/ft11.jpg" alt="Foto bareng teman 11">
+            <div class="caption">Momen dance-off lucu! 💃</div>
+        </div>
+        <div class="photo">
+            <img src="images/ft12.jpg" alt="Foto bareng teman 12">
+            <div class="caption">Foto bareng di pantai! 🏖️</div>
+        </div>
+        <div class="photo">
+            <img src="images/ft13.jpg" alt="Foto bareng teman 13">
+            <div class="caption">Pose konyol di bus sekolah! 🚌</div>
+        </div>
+        <div class="photo">
+            <img src="images/ft14.jpg" alt="Foto bareng teman 14">
+            <div class="caption">Selfie malam hari! 🌙</div>
+        </div>
+        <div class="photo">
+            <img src="images/ft15.jpg" alt="Foto bareng teman 15">
+            <div class="caption">Foto bareng saat ulang tahun! 🎂</div>
+        </div>
+        <!-- Tambahkan lebih banyak foto di sini jika perlu -->
+    </div>
+    
+    <footer>
+        ❤️ When these days become the memories we miss 🚀
+        <div class="contact">
+            <p>Hubungi kami di:</p>
+            <a href="https://www.instagram.com/twelve_fivestars__?igsh=anlpaGRtMzdjNGhr" target="_blank" title="Kunjungi Instagram Kami">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram Logo">
+            </a>
+            <!-- Tambahkan logo media sosial lain jika perlu, misalnya Facebook atau Twitter -->
+        </div>
+    </footer>
+</body>
+</html>
